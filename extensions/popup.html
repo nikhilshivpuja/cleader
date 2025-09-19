@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body {
+      width: 200px;
+      padding: 10px;
+      font-family: Arial, sans-serif;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .toggle-container {
+      display: flex;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #eee;
+    }
+    .toggle-label {
+      flex-grow: 1;
+      font-size: 13px;
+      color: #666;
+    }
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 40px;
+      height: 20px;
+    }
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #ccc;
+      transition: .4s;
+      border-radius: 20px;
+    }
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 16px;
+      width: 16px;
+      left: 2px;
+      bottom: 2px;
+      background-color: white;
+      transition: .4s;
+      border-radius: 50%;
+    }
+    input:checked + .slider {
+      background-color: #4CAF50;
+    }
+    input:checked + .slider:before {
+      transform: translateX(20px);
+    }
+    button {
+      width: 100%;
+      margin: 5px 0;
+      padding: 8px;
+      border: none;
+      border-radius: 4px;
+      background-color: #4CAF50;
+      color: white;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+    #readerBtn {
+      background-color: #0078D4;  /* Edge blue color */
+    }
+    #readerBtn:hover {
+      background-color: #006ABC;
+    }
+    #archiveBtn {
+      background-color: #4CAF50;  /* Green for archive.ph */
+    }
+    #archiveBtn:hover {
+      background-color: #45a049;
+    }
+    #waybackBtn {
+      background-color: #FF9800;  /* Orange for Wayback Machine */
+    }
+    #waybackBtn:hover {
+      background-color: #F57C00;
+    }
+    /* Commented out for now
+    #scrubbedBtn {
+      background-color: #FF4081;
+    }
+    #scrubbedBtn:hover {
+      background-color: #E91E63;
+    }
+    #sandboxBtn {
+      background-color: #FFA000;
+    }
+    #sandboxBtn:hover {
+      background-color: #FF8F00;
+    }
+    */
+    .spinner {
+      border: 6px solid #f3f3f3;
+      border-top: 6px solid #0078D4;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .result-item {
+        display: flex;
+        align-items: center;
+        padding: 8px;
+        cursor: pointer;
+        border-radius: 6px;
+        transition: background-color 0.2s;
+    }
+    .result-item:hover {
+        background-color: #f0f0f0;
+    }
+    .result-item img {
+        width: 80px;
+        height: 60px;
+        object-fit: cover;
+        margin-right: 12px;
+        border-radius: 4px;
+        border: 1px solid #ddd;
+    }
+    .result-item span {
+        font-size: 13px;
+        color: #0056b3;
+    }
+    #results-list .spinner-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        flex-direction: column;
+        color: #666;
+    }
+    #results-list .spinner-container .spinner {
+        margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div id="main-view">
+    <div class="toggle-container">
+      <span class="toggle-label">Open in new tab</span>
+      <label class="switch">
+        <input type="checkbox" id="newTabToggle" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+    <button id="archiveBtn">Archive.ph version</button>
+    <button id="waybackBtn">Wayback Machine version</button>
+    <button id="simulateBtn">bot version</button>
+    <button id="readerBtn">Open in Reader Mode</button>
+    <!-- Commented out for now
+    <button id="scrubbedBtn">Scrubbed version</button>
+    <button id="sandboxBtn">Sandbox version</button>
+    -->
+    <div style="display: flex; flex-direction: row; align-items: center; justify-content: center; margin-top: 18px;">
+      <img src="logo.png" alt="SES Logo" style="width: 40px; opacity: 0.9; margin-bottom: 0; margin-right: 8px;">
+      <span style="font-size: 13px; color: #bfa6a6; font-family: 'Arial', sans-serif;">an SES Product</span>
+    </div>
+  </div>
+
+  <div id="results-view" style="display: none;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+        <h3 style="margin: 0; font-size: 15px; color: #333;">Archived Versions</h3>
+        <button id="backBtn" style="width: auto; padding: 4px 10px; font-size: 12px; background-color: #6c757d; border-radius: 6px; cursor: pointer;">Back</button>
+    </div>
+    <div id="results-list" style="max-height: 320px; overflow-y: auto;">
+        <!-- Results will be injected here -->
+    </div>
+  </div>
+
+  <div id="loaderOverlay" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(255,255,255,0.8);z-index:9999;justify-content:center;align-items:center;">
+    <div class="spinner"></div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html> 

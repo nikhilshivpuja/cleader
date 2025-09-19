@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sandboxed View</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .header {
+            background: #333;
+            color: white;
+            padding: 10px;
+            font-family: Arial, sans-serif;
+        }
+        iframe {
+            border: none;
+            flex-grow: 1;
+            width: 100%;
+            background: white;
+        }
+        .error {
+            padding: 20px;
+            color: #721c24;
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            margin: 10px;
+            border-radius: 4px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">🔒 Sandboxed View - Running in isolated environment</div>
+    <div id="error" class="error"></div>
+    <iframe 
+        id="sandboxFrame" 
+        sandbox="allow-scripts allow-forms allow-popups allow-presentation allow-modals allow-top-navigation-by-user-activation"
+        loading="lazy"
+    ></iframe>
+    <script>
+        const frame = document.getElementById('sandboxFrame');
+        const errorDiv = document.getElementById('error');
+
+        // Get the URL from the query parameter and set it to the iframe
+        const urlParams = new URLSearchParams(window.location.search);
+        const url = urlParams.get('url');
+        
+        if (url) {
+            frame.src = url;
+            
+            // Handle load errors
+            frame.onerror = () => {
+                errorDiv.style.display = 'block';
+                errorDiv.textContent = 'Failed to load the page. This might be due to the site\'s Content Security Policy.';
+            };
+
+            frame.onload = () => {
+                // Check if the frame loaded successfully
+                try {
+                    // If we can't access the contentWindow, it loaded
+                    frame.contentWindow.location;
+                    errorDiv.style.display = 'none';
+                } catch (e) {
+                    // If we get here, the page loaded but blocked access
+                    if (!errorDiv.style.display) {
+                        errorDiv.style.display = 'block';
+                        errorDiv.textContent = 'Page loaded in sandbox mode. Some features may be limited due to security restrictions.';
+                    }
+                }
+            };
+        } else {
+            errorDiv.style.display = 'block';
+            errorDiv.textContent = 'No URL provided to load.';
+        }
+    </script>
+</body>
+</html> 
