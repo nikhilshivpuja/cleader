@@ -4,11 +4,18 @@
   <style>
     body {
       width: 200px;
+      min-width: 200px;
+      max-width: 800px;
       padding: 10px;
       font-family: Arial, sans-serif;
       border-radius: 16px;
       overflow: hidden;
       background: #fff;
+      transition: width 0.3s ease;
+    }
+    body.captcha-mode {
+      width: 600px;
+      min-width: 600px;
     }
     .toggle-container {
       display: flex;
@@ -186,6 +193,20 @@
     <div id="results-list" style="max-height: 320px; overflow-y: auto;">
         <!-- Results will be injected here -->
     </div>
+  </div>
+
+  <div id="captcha-view" style="display: none;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+        <h3 style="margin: 0; font-size: 15px; color: #333;">Solve CAPTCHA</h3>
+        <button id="captchaBackBtn" style="width: auto; padding: 4px 10px; font-size: 12px; background-color: #6c757d; border-radius: 6px; cursor: pointer;">Back</button>
+    </div>
+    <div style="margin-bottom: 10px; padding: 8px; background-color: #fff3cd; border-radius: 4px; font-size: 12px; color: #856404;">
+        Please solve the CAPTCHA below. After solving, click "Check for Archives" to fetch results.
+    </div>
+    <iframe id="captcha-frame" style="width: 100%; height: 500px; border: 1px solid #ddd; border-radius: 4px;" sandbox="allow-same-origin allow-scripts allow-forms allow-popups"></iframe>
+    <button id="checkAfterCaptcha" style="width: 100%; margin-top: 10px; padding: 10px; border: none; border-radius: 6px; background-color: #4CAF50; color: white; cursor: pointer; font-size: 13px;">
+        Check for Archives
+    </button>
   </div>
 
   <div id="loaderOverlay" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(255,255,255,0.8);z-index:9999;justify-content:center;align-items:center;">
