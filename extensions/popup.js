@@ -659,6 +659,12 @@ document.getElementById('readerBtn').addEventListener('click', async () => {
   await openUrl(readerUrl);
 });
 
+document.getElementById('smryBtn').addEventListener('click', async () => {
+  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  const smryUrl = `https://smry.ai/${tab.url}`;
+  await openUrl(smryUrl);
+});
+
 /* Commented out for now
 document.getElementById('scrubbedBtn').addEventListener('click', async () => {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
